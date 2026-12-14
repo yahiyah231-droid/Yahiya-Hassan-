@@ -12,6 +12,10 @@ section{text-align:center}[hidden]{display:none!important}
 #tick *{fill:none;stroke:#1a9c4b;stroke-width:5;stroke-linecap:round;stroke-dasharray:160;stroke-dashoffset:160;animation:d .7s forwards}
 #tick path{animation-delay:.5s}
 @keyframes d{to{stroke-dashoffset:0}}
+#msg{font-size:20px;font-weight:bold;text-align:center}
+#msg.busy{position:fixed;inset:0;margin:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-size:34px;background:Canvas;color:CanvasText}
+#msg.busy::before{content:"";width:80px;height:80px;border:9px solid #ccc;border-top-color:#0f5c4a;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style></head><body>
 <h2>Assignment Cover Page</h2>
 <p id="msg" role="status"></p>
@@ -19,7 +23,6 @@ section{text-align:center}[hidden]{display:none!important}
 <input id="ln" placeholder="Your Name" required maxlength="60">
 <input id="lm" type="tel" placeholder="Mobile Number (10 digits)" required pattern="[0-9]{10}" maxlength="10">
 <button>Continue</button>
-<p><small>Your name and mobile number are shared with the organiser.</small></p>
 </form>
 <div id="home" hidden>
 <form id="f"></form>
@@ -28,7 +31,8 @@ section{text-align:center}[hidden]{display:none!important}
 </div>
 <section id="prev" hidden>
 <p>Please check your details before final submit.</p>
-<canvas id="c"></canvas>
+<div id="sum" class="card"></div>
+<canvas id="c" hidden></canvas>
 <button id="edit" type="button">Edit</button>
 <button id="send" type="button">Final Submit</button>
 </section>
@@ -57,6 +61,7 @@ function history(){
   items.slice().reverse().forEach(it=>{const d=document.createElement("div");d.className="card";
     d.textContent=it.date+"\n"+labels.map((l,i)=>l+": "+it.v[i]).join("\n");$("hist").append(d)});
 }
+new MutationObserver(()=>$("msg").classList.toggle("busy",$("msg").textContent.endsWith("..."))).observe($("msg"),{childList:true});
 $("login").onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;$("msg").textContent="Please wait...";
   me={name:$("ln").value.trim(),mobile:$("lm").value};
   try{items=(await api({a:"login"})).items;inputs[0].value=me.name;history();show("home")}
@@ -65,9 +70,9 @@ $("login").onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=
 $("f").onsubmit=async e=>{e.preventDefault();await bg.decode();
   const c=$("c");c.width=bg.width;c.height=bg.height;const x=c.getContext("2d");
   x.drawImage(bg,0,0);x.scale(c.width/1617,c.height/2290);x.fillStyle="#111";x.font="52px Helvetica,Arial,sans-serif";
-  inputs.forEach((el,i)=>x.fillText(labels[i]+" : "+el.value,402,1320+i*81,935));show("prev")};
+  inputs.forEach((el,i)=>x.fillText(labels[i]+" : "+el.value,402,1320+i*81,935));$("sum").textContent=inputs.map((el,i)=>labels[i]+": "+el.value).join("\n");show("prev")};
 $("edit").onclick=()=>show("home");
-$("send").onclick=async()=>{const b=$("send");b.disabled=$("edit").disabled=true;$("msg").textContent="Submitting...";
+$("send").onclick=async()=>{const b=$("send");b.disabled=$("edit").disabled=true;$("msg").textContent="Please wait...";
   try{const p=new jspdf.jsPDF({unit:"mm",format:"a4"});p.addImage($("c").toDataURL("image/jpeg",0.92),"JPEG",0,0,210,297);
     items=(await api({a:"submit",v:inputs.map(i=>i.value),pdf:p.output("datauristring").split(",")[1]})).items;
     $("f").reset();inputs[0].value=me.name;history();show("done")}
