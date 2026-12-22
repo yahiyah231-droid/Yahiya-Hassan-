@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Assignment Cover Page</title>
 <style>
 body{font-family:Arial,sans-serif;max-width:460px;margin:auto;padding:16px}
@@ -60,6 +60,49 @@ body.dark .portal,body.dark .right{background:#16251c;color:#e8f3ec}
 body.dark .right h1,body.dark .or,body.dark .row a{color:#9be3b3}
 body.dark .card{border-color:#35523f}body.dark #steps span{background:#223329;color:#aac}
 body.dark #steps .on{background:#1d8a45;color:#fff}
+
+body:not(.onlogin){max-width:620px}
+body:not(.onlogin) h2{color:#0b4d25;font-size:22px;margin:6px 0 14px}
+#home{font-family:Poppins,Arial,sans-serif}
+.hero{background:linear-gradient(135deg,#0a5a2a,#17913f,#0a4d25);background-size:200% 200%;animation:grad 8s ease infinite,up .6s ease-out;color:#fff;border-radius:20px;padding:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 24px #0a5a2a55;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:#ffffff14}
+.hero img{width:64px;height:64px;border-radius:50%;background:#fff;padding:5px;object-fit:contain;border:3px solid #ffd400;animation:pop .8s ease-out}
+.ht{flex:1;min-width:160px;position:relative;z-index:1}
+.ht h3{margin:0;font-size:20px}.ht p{margin:2px 0 0;font-size:13px;opacity:.9}
+.pg{flex-basis:100%;position:relative;z-index:1}
+.pgt{height:8px;border-radius:8px;background:#ffffff40;overflow:hidden}
+#pf{height:100%;width:0;border-radius:8px;background:#ffd400;transition:width .5s cubic-bezier(.3,1.2,.5,1)}
+#pf.full{background:#7CFC9A;box-shadow:0 0 12px #7CFC9A}
+#pt{display:block;font-size:12px;margin-top:5px;text-align:right}
+@keyframes grad{50%{background-position:100% 50%}}
+#f{display:grid;grid-template-columns:1fr;gap:14px;background:#fff;border-radius:20px;padding:20px;margin-top:16px;box-shadow:0 6px 24px #0002;animation:up .7s ease-out .1s both}
+.full{grid-column:1/-1}
+.ff{position:relative;animation:up .55s ease-out both;animation-delay:var(--d)}
+.ff input{width:100%;margin:0;height:58px;padding:22px 40px 6px 46px;border:1.5px solid #d5ddd8;border-radius:14px;background:#fff;font-size:16px;transition:border .2s,box-shadow .2s}
+.ff input:focus{outline:0;border-color:#1d8a45;box-shadow:0 0 0 4px #1d8a4524}
+.ff label{position:absolute;left:46px;top:18px;color:#6b7a70;pointer-events:none;transition:all .18s;font-size:15px}
+.ff input:focus+label,.ff input:not(:placeholder-shown)+label{top:7px;font-size:11px;color:#1d8a45;font-weight:bold}
+.ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:20px}
+.ok{position:absolute;right:14px;top:50%;transform:translateY(-50%) scale(0);color:#1d8a45;font-weight:bold;font-size:18px;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.ff input:not(:placeholder-shown)~.ok{transform:translateY(-50%) scale(1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:-4px}
+.chips button{width:auto;margin:0;padding:6px 12px;border-radius:20px;background:#e8f5ec;color:#0b4d25;border:1px solid #bfe0c9;font-size:13px;animation:up .5s ease-out both}
+.chips button:hover{background:#1d8a45;color:#fff}
+#f>button{margin:6px 0 0;padding:15px;border-radius:14px;font-weight:bold;font-size:17px;background:linear-gradient(#17913f,#0b6a2c);position:relative;overflow:hidden;box-shadow:0 5px 12px #0b6a2c66}
+#f>button::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+@keyframes shine{60%,100%{left:130%}}
+#count{margin:22px 0 4px;color:#0b4d25;font-size:16px}
+#hist .card{border-left:5px solid #1d8a45;background:#fff;box-shadow:0 3px 10px #0001;font-size:14px;line-height:1.5}
+#out{background:#fff;color:#c62828;border:1.5px solid #c62828;border-radius:12px;margin-top:16px}
+#sum{border-left:5px solid #1d8a45}
+@media(min-width:560px){#f{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.hero,.hero img,#f,.ff,.chips button,#f>button::after{animation:none!important}}
+body.dark #f,body.dark #hist .card{background:#16251c}
+body.dark .ff input{background:#1a2a21;color:#fff;border-color:#35523f}
+body.dark .ff label{color:#9ab5a2}
+body.dark .chips button{background:#223329;color:#9be3b3;border-color:#35523f}
+body.dark #count,body.dark h2{color:#9be3b3}
+body.dark #out{background:transparent;color:#ff8a80;border-color:#ff8a80}
 </style></head><body class="onlogin">
 <h2>Assignment Cover Page</h2>
 <button id="theme" type="button" aria-label="Toggle theme">&#127769;</button>
@@ -67,6 +110,7 @@ body.dark #steps .on{background:#1d8a45;color:#fff}
 <div id="steps" hidden><span>1 Details</span><span>2 Preview</span><span>3 Done</span></div>
 <p id="msg" role="status"></p>
 <datalist id="dl-class"><option value="B.A 1st Semester"><option value="B.A 2nd Semester"><option value="B.A 3rd Semester"><option value="B.A 4th Semester"><option value="B.A 5th Semester"><option value="B.A 6th Semester"></datalist>
+<datalist id="dl-ses"><option value="2023-24"><option value="2024-25"><option value="2025-26"><option value="2026-27"></datalist>
 <datalist id="dl-sub"><option value="Political Science (Honours)"><option value="Assamese (Honours)"><option value="English (Honours)"><option value="History (Honours)"><option value="Education (Honours)"><option value="Economics (Honours)"><option value="Sociology (Honours)"><option value="Philosophy (Honours)"></datalist>
 <div id="portal" class="portal">
 <div class="left">
@@ -88,7 +132,11 @@ body.dark #steps .on{background:#1d8a45;color:#fff}
 </div>
 </div>
 <div id="home" hidden>
-<h3 id="hello"></h3>
+<div class="hero">
+<img id="hl" alt="College logo">
+<div class="ht"><h3 id="hello"></h3><p>Fill in your assignment cover page details</p></div>
+<div class="pg"><div class="pgt"><div id="pf"></div></div><span id="pt">0 / 7 completed</span></div>
+</div>
 <form id="f"></form>
 <h3 id="count"></h3><div id="hist"></div>
 <button id="out" type="button">Logout</button>
@@ -116,16 +164,28 @@ body.dark #steps .on{background:#1d8a45;color:#fff}
 const URL_="https://script.google.com/macros/s/AKfycbyKNjSIPGOlaEnuR3S1jiO1s5cFZg3j5c8XgmJCu4PUHY2dDVfYOaRgnh65xinWxKrozQ/exec";
 const labels=["Name","Class","Subject","Paper Code","GU Roll No","Class Roll No","Session"];
 const $=id=>document.getElementById(id);
-const inputs=labels.map(l=>{const i=document.createElement("input");i.placeholder=l;i.required=true;i.maxLength=60;$("f").append(i);return i});
+const icons=["\uD83D\uDC64","\uD83C\uDF93","\uD83D\uDCD8","\uD83D\uDD16","\uD83E\uDEAA","\uD83D\uDD22","\uD83D\uDCC5"];
+const wraps=[];
+const inputs=labels.map((l,k)=>{const w=document.createElement("div");w.className="ff";w.style.setProperty("--d",k*70+"ms");
+  const i=document.createElement("input");i.placeholder=" ";i.required=true;i.maxLength=60;i.id="f"+k;
+  w.innerHTML='<span class="ic">'+icons[k]+'</span>';w.append(i);
+  w.insertAdjacentHTML("beforeend",'<label for="f'+k+'">'+l+'</label><span class="ok">\u2713</span>');wraps.push(w);return i});
+[0,2,4].forEach(k=>wraps[k].classList.add("full"));
+const chips=document.createElement("div");chips.className="chips full";
+[...document.querySelectorAll("#dl-sub option")].forEach((o,k)=>{const b=document.createElement("button");b.type="button";b.textContent=o.value.replace(" (Honours)","");b.style.animationDelay=(.5+k*.05)+"s";
+  b.onclick=()=>{inputs[2].value=o.value;inputs[2].dispatchEvent(new Event("input",{bubbles:true}))};chips.append(b)});
+[0,1,6,2].forEach(k=>$("f").append(wraps[k]));$("f").append(chips);[3,5,4].forEach(k=>$("f").append(wraps[k]));
+const upd=()=>{const n=inputs.filter(i=>i.value.trim()).length;$("pf").style.width=n/7*100+"%";$("pt").textContent=n+" / 7 completed";$("pf").classList.toggle("full",n===7)};
+$("hl").src=$("logo").src;
 $("f").insertAdjacentHTML("beforeend","<button>Preview</button>");
 let me, items=[];
 const dk=()=>"draft:"+me.mobile;
 const saveDraft=()=>{try{localStorage.setItem(dk(),JSON.stringify(inputs.map(i=>i.value)))}catch(x){}};
 const clearDraft=()=>{try{localStorage.removeItem(dk())}catch(x){}};
 const restore=()=>{try{const v=JSON.parse(localStorage.getItem(dk())||"null");if(v)inputs.forEach((el,i)=>{if(i)el.value=v[i]||""})}catch(x){}};
-inputs[1].setAttribute("list","dl-class");inputs[2].setAttribute("list","dl-sub");
+inputs[1].setAttribute("list","dl-class");inputs[6].setAttribute("list","dl-ses");inputs[2].setAttribute("list","dl-sub");
 [5,6].forEach(i=>inputs[i].inputMode="numeric");
-$("f").addEventListener("input",e=>{if([3,4].includes(inputs.indexOf(e.target)))e.target.value=e.target.value.toUpperCase();saveDraft()});
+$("f").addEventListener("input",e=>{if([3,4].includes(inputs.indexOf(e.target)))e.target.value=e.target.value.toUpperCase();upd();saveDraft()});
 function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 const b=document.createElement("div");b.className="cf";document.body.append(b);
 for(let i=0;i<70;i++){const p=document.createElement("i");p.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360},80%,55%);animation-delay:${Math.random()*.6}s;animation-duration:${2+Math.random()*1.5}s`;b.append(p)}
@@ -151,7 +211,7 @@ function history(){
 new MutationObserver(()=>$("msg").classList.toggle("busy",$("msg").textContent.endsWith("..."))).observe($("msg"),{childList:true});
 $("login").onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;$("msg").textContent="Please wait...";
   me={name:$("ln").value.trim(),mobile:$("lm").value};
-  try{items=(await api({a:"login"})).items;inputs[0].value=me.name;restore();$("hello").textContent="Hello, "+me.name+" \uD83D\uDC4B";history();show("home")}
+  try{items=(await api({a:"login"})).items;inputs[0].value=me.name;restore();upd();$("hello").textContent="Hello, "+me.name+" \uD83D\uDC4B";history();show("home")}
   catch(x){$("msg").textContent="Login failed. Please check your internet and try again."}
   b.disabled=false};
 $("f").onsubmit=async e=>{e.preventDefault();await bg.decode();
@@ -162,7 +222,7 @@ $("edit").onclick=()=>show("home");
 $("send").onclick=async()=>{const b=$("send");b.disabled=$("edit").disabled=true;$("msg").textContent="Please wait...";
   try{const p=new jspdf.jsPDF({unit:"mm",format:"a4"});p.addImage($("c").toDataURL("image/jpeg",0.92),"JPEG",0,0,210,297);
     items=(await api({a:"submit",v:inputs.map(i=>i.value),pdf:p.output("datauristring").split(",")[1]})).items;
-    $("f").reset();inputs[0].value=me.name;history();clearDraft();confetti();show("done")}
+    $("f").reset();inputs[0].value=me.name;upd();history();clearDraft();confetti();show("done")}
   catch(x){$("msg").textContent="Submission failed. Please check your internet and try again.";scrollTo(0,0)}
   b.disabled=$("edit").disabled=false};
 $("back").onclick=()=>show("home");
