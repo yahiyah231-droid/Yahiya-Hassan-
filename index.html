@@ -353,4 +353,147 @@ tick();setInterval(tick,1000);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".xs").forEach(x=>io.observe(x));
 </script>
+<style>
+body{background:radial-gradient(1200px 500px at 50% -100px,#d9efe0,transparent),#f7faf8;min-height:100vh}
+body.dark{background:#0d1711}
+.hero,.xs,#f,.px{border:1px solid #c9a22755}
+.px{background:#fff;color:#12331f;border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 10px 30px #0b4d2518;font-family:Poppins,Arial,sans-serif;font-size:14px}
+body.dark .px,body.dark dialog{background:#16251c;color:#e8f3ec}
+.px h4{margin:0 0 8px;font-size:16px}
+.tp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tp button{margin:0;padding:22px 2px;font-size:12px;border:3px solid transparent;border-radius:10px}
+.tp button[aria-pressed=true]{border-color:#e0b530;box-shadow:0 0 0 2px #e0b530}
+.mini{display:flex;gap:8px}.mini button{font-size:13px;padding:8px}
+#c:not([hidden]){display:block;margin-top:12px;border-radius:10px;box-shadow:0 10px 30px #0003}
+#bell{position:fixed;top:10px;left:10px;width:42px;height:42px;padding:0;margin:0;border-radius:50%;z-index:7}
+#saved{display:block;text-align:right;opacity:.7}
+dialog{width:min(94vw,600px);border:1px solid #c9a227;border-radius:18px;font-family:Poppins,Arial,sans-serif}
+#adm{display:block;width:auto;margin:16px auto;background:none;color:inherit;opacity:.6;font-size:12px}
+:focus-visible{outline:3px solid #e0b530;outline-offset:2px}
+</style>
+<button id="bell" type="button" aria-label="Notifications">🔔</button>
+<button id="adm" type="button">Admin Dashboard</button>
+<dialog id="nd"><h3>Notifications</h3><div id="nl"></div><button type="button" id="perm">Turn on phone alerts</button><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="ad"><h3>Admin Dashboard</h3>
+<input id="ak" type="password" placeholder="Admin password" autocomplete="off"><button type="button" id="ago">Open</button>
+<p id="am" role="status"></p><input id="aq" placeholder="Search records" hidden><button type="button" id="acsv" hidden>Download CSV</button><div id="al"></div>
+<form method="dialog"><button>Close</button></form></dialog>
+<script>
+(()=>{
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(x){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(x){return false}};
+const el=(t,txt,c)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;return e};
+const btn=(txt,fn)=>{const b=el("button",txt);b.type="button";b.onclick=fn;return b};
+const vals=()=>inputs.map(i=>i.value);
+
+/* Cover templates */
+const TPL=[["Classic","#0f5c4a"],["Royal","#14285a"],["Emerald","#0a5a2a"],["Minimal","#444"]];
+let tpl=get("tpl",0);
+async function draw(v,t=tpl){
+  const c=$("c"),x=c.getContext("2d");
+  if(t===0){await bg.decode();c.width=bg.width;c.height=bg.height;x.drawImage(bg,0,0);x.scale(c.width/1617,c.height/2290);
+    x.fillStyle="#111";x.font="52px Helvetica,Arial,sans-serif";v.forEach((s,i)=>x.fillText(labels[i]+" : "+s,402,1320+i*81,935));return}
+  c.width=1617;c.height=2290;const col=TPL[t][1];
+  x.fillStyle="#fff";x.fillRect(0,0,1617,2290);x.textAlign="center";
+  if(t===1){x.strokeStyle=col;x.lineWidth=36;x.strokeRect(50,50,1517,2190);x.strokeStyle="#c9a227";x.lineWidth=8;x.strokeRect(100,100,1417,2090)}
+  if(t===2){x.fillStyle=col;x.fillRect(0,0,1617,620);x.fillStyle="#c9a227";x.fillRect(0,620,1617,18)}
+  if(t===3){x.fillStyle="#222";x.fillRect(150,150,12,1990)}
+  await $("logo").decode().catch(()=>{});x.drawImage($("logo"),683,170,250,262);
+  x.fillStyle=t===2?"#fff":col;x.font="bold 88px Georgia,serif";x.fillText(CFG.place.toUpperCase(),808,550,1300);
+  x.fillStyle=col;x.font="bold 130px Georgia,serif";x.fillText("ASSIGNMENT",808,860);
+  x.font="italic 60px Georgia,serif";x.fillText(v[2],808,970,1250);
+  x.fillText("Submitted by",808,1170);x.textAlign="left";x.fillStyle="#111";
+  v.forEach((s,i)=>{const y=1330+i*108;x.font="bold 46px Arial";x.fillText(labels[i],260,y);x.font="46px Arial";x.fillText(": "+s,660,y,740)});
+}
+async function pdf(v,t){await draw(v,t);const p=new jspdf.jsPDF({unit:"mm",format:"a4"});p.addImage($("c").toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);return p}
+async function download(v){try{(await pdf(v)).save("cover-"+(v[5]||"page")+".pdf")}catch(x){alert("Could not make the PDF. Connect to the internet once and try again.")}}
+
+const pick=el("div",null,"px"),row=el("div",null,"tp");pick.append(el("h4","Choose a cover template"),row);
+TPL.forEach(([n,col],k)=>{const b=btn(n,async()=>{tpl=k;set("tpl",k);mark();if(!$("prev").hidden)await draw(vals())});b.style.background=col;row.append(b)});
+const mark=()=>[...row.children].forEach((b,k)=>b.setAttribute("aria-pressed",k===tpl));mark();
+$("f").before(pick);
+
+$("f").onsubmit=async e=>{e.preventDefault();await draw(vals());
+  set("prof:"+me.mobile,{...get("prof:"+me.mobile,{}),v:vals()});
+  $("sum").textContent=labels.map((l,i)=>l+": "+inputs[i].value).join("\n");$("c").hidden=false;show("prev")};
+$("edit").before(btn("Download PDF",()=>download(vals())));
+
+/* Auto save status */
+const saved=el("small","Your details save automatically");saved.id="saved";$("f").after(saved);
+$("f").addEventListener("input",()=>saved.textContent="Saved "+new Date().toLocaleTimeString());
+
+/* Student profile and history */
+const prof=el("div",null,"px"),info=el("div"),acts=el("div",null,"mini");
+acts.append(btn("Fill from my profile",()=>{const v=get("prof:"+me.mobile,{}).v;if(!v)return alert("No profile yet. Preview a cover page once.");
+  [1,4,5,6].forEach(i=>{if(!inputs[i].value)inputs[i].value=v[i]});upd();saveDraft()}));
+prof.append(el("h4","My profile"),info,acts);pick.before(prof);
+const search=el("input");search.placeholder="Search history";$("hist").before(search);
+const filter=()=>[...$("hist").children].forEach(d=>d.hidden=!d.textContent.toLowerCase().includes(search.value.toLowerCase()));
+search.oninput=filter;
+new MutationObserver(()=>{const list=items.slice().reverse();[...$("hist").children].forEach((d,k)=>{
+  if(d.querySelector("button"))return;const v=list[k].v.map(String),r=el("div",null,"mini");
+  r.append(btn("Use again",()=>{inputs.forEach((n,i)=>n.value=v[i]);upd();saveDraft();scrollTo(0,0)}),btn("Download PDF",()=>download(v)));d.append(r)});filter()
+}).observe($("hist"),{childList:true});
+
+function enter(){const p=get("prof:"+me.mobile,{});set("prof:"+me.mobile,{...p,name:me.name,items});
+  info.textContent=me.name+" | "+me.mobile+" | Submissions: "+items.length;flush();notify()}
+const oldLogin=$("login").onsubmit;
+$("login").onsubmit=async e=>{e.preventDefault();
+  const m=$("lm").value,p=get("prof:"+m);
+  if(!navigator.onLine&&p){me={name:$("ln").value.trim(),mobile:m};items=p.items||[];inputs[0].value=me.name;restore();upd();
+    $("hello").textContent="Hello, "+me.name+" (offline)";history();show("home");return enter()}
+  await oldLogin(e);if(!$("home").hidden)enter()};
+
+/* Offline queue: holds only the form text, the PDF is rebuilt when sending */
+const queue=()=>get("queue",[]);
+const oldSend=$("send").onclick;
+$("send").onclick=async()=>{
+  if(navigator.onLine){await oldSend();if(!$("done").hidden){$("done").querySelector("h3").textContent="Application submitted successfully";enter()}return}
+  if(!set("queue",[...queue(),{me:{...me},v:vals(),tpl}]))return alert("Could not save on this phone.");
+  $("f").reset();inputs[0].value=me.name;upd();clearDraft();show("done");
+  $("done").querySelector("h3").textContent="Saved on this phone. It will be sent when you are online and this page is open.";notify()};
+let busy=false;
+async function flush(){
+  if(busy||!me||!navigator.onLine||!queue().some(q=>q.me.mobile===me.mobile))return;busy=true;
+  const post=async d=>{const j=await(await fetch(URL_,{method:"POST",body:JSON.stringify(d)})).json();if(!j.ok)throw 0;return j};
+  try{for(const q of queue().filter(q=>q.me.mobile===me.mobile)){
+    let now=(await post({a:"login",...q.me})).items;
+    if(!now.some(it=>String(it.v)===String(q.v))){const p=await pdf(q.v,q.tpl);
+      now=(await post({a:"submit",v:q.v,pdf:p.output("datauristring").split(",")[1],...q.me})).items}
+    items=now;set("queue",queue().filter(a=>JSON.stringify(a)!==JSON.stringify(q)));history()}
+  }catch(x){}
+  busy=false;notify()}
+addEventListener("online",flush);
+
+/* Smart notifications */
+function alerts(){const a=[],days=Math.ceil((new Date(CFG.deadline.date+"T23:59:59")-new Date())/864e5);
+  if(days>0&&days<=7)a.push("⏳ "+CFG.deadline.label+": "+days+" day(s) left");
+  if(queue().length)a.push("📤 "+queue().length+" submission(s) waiting to be sent");
+  if(me&&inputs.slice(1).some(i=>i.value))a.push("📝 You have an unfinished draft");
+  CFG.notices.filter(n=>n.isNew).forEach(n=>a.push(n.icon+" "+n.text));return a}
+function notify(){const a=alerts();$("bell").textContent=a.length?"🔔"+a.length:"🔔";
+  const day=new Date().toDateString();
+  if(a.length&&window.Notification&&Notification.permission==="granted"&&get("told")!==day){set("told",day);
+    navigator.serviceWorker?.ready.then(r=>r.showNotification("Assignment Portal",{body:a[0]})).catch(()=>{})}}
+$("bell").onclick=()=>{$("nl").replaceChildren(...alerts().map(t=>el("p",t)));if(!$("nl").children.length)$("nl").textContent="No new notifications.";$("nd").showModal()};
+$("perm").onclick=async()=>{if(!window.Notification)return alert("This browser does not support alerts.");await Notification.requestPermission();notify()};
+
+/* Admin: the password is checked by Apps Script, never stored here */
+let head=[],rows=[];
+const list=()=>{const q=$("aq").value.toLowerCase();$("al").replaceChildren(...rows.filter(r=>r.join(" ").toLowerCase().includes(q)).slice(0,100)
+  .map(r=>el("div",r.map((c,i)=>head[i]+": "+c).join("\n"),"card")))};
+$("adm").onclick=()=>$("ad").showModal();$("aq").oninput=list;
+$("ad").onclose=()=>{$("ak").value="";rows=[];$("al").textContent=$("am").textContent="";$("aq").hidden=$("acsv").hidden=true};
+$("ago").onclick=async()=>{$("am").textContent="Loading…";
+  try{const j=await(await fetch(URL_,{method:"POST",body:JSON.stringify({a:"admin",key:$("ak").value})})).json();
+    if(!j.ok||!j.rows)throw 0;head=j.head;rows=j.rows.reverse();$("am").textContent="Total records: "+rows.length;$("aq").hidden=$("acsv").hidden=false;list()}
+  catch(x){$("am").textContent="Could not open. Check the password, your internet, and that the admin code is added to Apps Script."}};
+$("acsv").onclick=()=>{const q=c=>'"'+String(c).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+  const a=el("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[head,...rows].map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));a.download="submissions.csv";a.click()};
+
+$("out").onclick=()=>{try{localStorage.removeItem("prof:"+me.mobile)}catch(x){}clearDraft();location.reload()};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+notify();
+})();
+</script>
 </body></html>
