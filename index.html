@@ -103,6 +103,58 @@ body.dark .ff label{color:#9ab5a2}
 body.dark .chips button{background:#223329;color:#9be3b3;border-color:#35523f}
 body.dark #count,body.dark h2{color:#9be3b3}
 body.dark #out{background:transparent;color:#ff8a80;border-color:#ff8a80}
+
+.field svg{z-index:2;pointer-events:none}
+#extra{display:none;font-family:Poppins,Arial,sans-serif;margin-top:22px}
+body.onlogin #extra{display:block}
+.xs{background:#fff;border-radius:20px;padding:20px 18px;margin-bottom:18px;box-shadow:0 6px 24px #0002;opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}
+.xs.in{opacity:1;transform:none}
+.xs h3{margin:0;color:#0b4d25;font-size:20px;text-align:left}
+.xb{width:56px;height:3px;background:#1d8a45;border-radius:3px;margin:6px 0 14px}
+.xn{display:flex;gap:12px;padding:11px 0;border-top:1px solid #e3ebe5;font-size:14.5px;line-height:1.45}
+.xn:first-of-type{border-top:0}
+.xn b{min-width:30px;font-size:20px}
+.xnew{background:#d32f2f;color:#fff;font-size:10px;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.4}}
+.xsv{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.xsv a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;color:#0b4d25;font-weight:600;font-size:14px;background:#f2f9f4;border:1.5px solid #cfe5d5;border-radius:16px;padding:16px 8px;min-height:108px;transition:transform .2s,box-shadow .2s}
+.xsv a:hover{transform:translateY(-4px);box-shadow:0 8px 18px #0b4d2526}
+.xsv span{font-size:32px}
+.xdl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #e3ebe5;font-size:14.5px}
+.xdl:first-of-type{border-top:0}
+.xdl a,.xdl i{font-style:normal;background:#1d8a45;color:#fff;text-decoration:none;border-radius:10px;padding:7px 14px;font-weight:600;font-size:13px;white-space:nowrap}
+.xdl i{background:#c9d3cc;color:#555}
+.xcd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.xcd div{background:linear-gradient(160deg,#0a5a2a,#17913f);color:#fff;border-radius:14px;padding:12px 4px}
+.xcd b{display:block;font-size:26px;line-height:1.1}.xcd small{font-size:11px;opacity:.9}
+.xcl{margin:0 0 12px;font-size:14px;color:#333}
+.xst{display:grid;gap:10px}
+.xst div{display:flex;gap:12px;align-items:center;background:#f2f9f4;border-radius:14px;padding:12px;font-size:14px}
+.xst em{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:#1d8a45;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.xgl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.xgl div{aspect-ratio:1;border-radius:14px;background:linear-gradient(135deg,#1d8a45,#0a4d25);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;overflow:hidden;cursor:pointer;transition:transform .25s}
+.xgl div:hover{transform:scale(1.05)}
+.xgl img{width:100%;height:100%;object-fit:cover}
+.xlb{position:fixed;inset:0;background:#000d;z-index:30;display:none;align-items:center;justify-content:center}
+.xlb.on{display:flex}.xlb img{max-width:94%;max-height:88%;border-radius:10px}
+details{border-top:1px solid #e3ebe5;padding:11px 0;font-size:14.5px}
+details:first-of-type{border-top:0}
+summary{font-weight:600;cursor:pointer;color:#0b4d25;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";font-size:20px;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:8px 0 0;color:#333;line-height:1.5;animation:up .35s ease-out}
+.xmap{width:100%;height:220px;border:0;border-radius:14px;margin-top:10px}
+.xi{font-size:14.5px;line-height:1.7}
+.xso{display:flex;gap:10px;flex-wrap:wrap}
+.xso a,.xso span{flex:1;min-width:100px;text-align:center;padding:11px 8px;border-radius:12px;background:#e8f5ec;color:#0b4d25;text-decoration:none;font-weight:600;font-size:14px}
+.xso span{opacity:.5}
+.xft{text-align:center;font-size:13px;color:#555;padding:10px 0 24px}
+@media(min-width:560px){.xsv{grid-template-columns:repeat(3,1fr)}.xgl{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){.xs{opacity:1;transform:none;transition:none}.xnew{animation:none}}
+body.dark .xs{background:#16251c}
+body.dark .xs h3,body.dark summary,body.dark .xsv a{color:#9be3b3}
+body.dark .xsv a,body.dark .xst div,body.dark .xso a,body.dark .xso span{background:#1f3126;border-color:#35523f}
+body.dark .xs,body.dark details p,body.dark .xcl,body.dark .xft{color:#d6e6dc}
 </style></head><body class="onlogin">
 <h2>Assignment Cover Page</h2>
 <button id="theme" type="button" aria-label="Toggle theme">&#127769;</button>
@@ -131,6 +183,23 @@ body.dark #out{background:transparent;color:#ff8a80;border-color:#ff8a80}
 <div class="row"><a href="tel:+918822621895">&#128222; Call</a><a href="https://wa.me/918822621895">&#128172; WhatsApp</a></div>
 </div>
 </div>
+<div id="extra">
+<div class="xs"><h3>📢 Notice Board</h3><div class="xb"></div><div id="x-notice"></div></div>
+<div class="xs"><h3>⏳ Important Date</h3><div class="xb"></div><p class="xcl" id="x-cl"></p><div class="xcd" id="x-cd"></div></div>
+<div class="xs"><h3>📖 How to Use</h3><div class="xb"></div>
+<div class="xst"><div><em>1</em>Enter your name and mobile number, then tap Continue</div><div><em>2</em>Fill in your class, subject, roll number and other details</div><div><em>3</em>Check the Preview, then tap Final Submit. Your cover page PDF is made automatically</div></div></div>
+<div class="xs"><h3>🛠️ Our Services</h3><div class="xb"></div><div class="xsv" id="x-svc"></div></div>
+<div class="xs"><h3>⬇️ Download</h3><div class="xb"></div><div id="x-dl"></div></div>
+<div class="xs"><h3>🖼️ Gallery</h3><div class="xb"></div><div class="xgl" id="x-gal"></div></div>
+<div class="xs"><h3>❓ FAQ</h3><div class="xb"></div><div id="x-faq"></div></div>
+<div class="xs"><h3>📍 Address &amp; Timing</h3><div class="xb"></div>
+<div class="xi" id="x-addr"></div>
+<iframe class="xmap" id="x-map" loading="lazy" title="Map"></iframe>
+<a class="btn" id="x-dir" style="display:block;text-align:center;margin-top:10px" target="_blank" rel="noopener">🧭 Get Directions</a></div>
+<div class="xs"><h3>📱 Follow Us</h3><div class="xb"></div><div class="xso" id="x-soc"></div></div>
+<div class="xft" id="x-ft"></div>
+</div>
+<div class="xlb" id="x-lb"><img alt=""></div>
 <div id="home" hidden>
 <div class="hero">
 <img id="hl" alt="College logo">
@@ -227,4 +296,61 @@ $("send").onclick=async()=>{const b=$("send");b.disabled=$("edit").disabled=true
   b.disabled=$("edit").disabled=false};
 $("back").onclick=()=>show("home");
 $("out").onclick=()=>{clearDraft();location.reload()};
-</script></body></html>
+</script><script>
+/* ===== এইখিনিত নিজৰ তথ্য সলনি কৰক (Edit your details here) ===== */
+const CFG={
+ phone:"918822621895",
+ place:"Katahguri College",
+ address:"Katahguri College, Assam",
+ timing:"Monday to Saturday: 9:00 AM - 6:00 PM",
+ year:2026,
+ /* date: "YYYY-MM-DD" */
+ deadline:{label:"Assignment submission last date",date:"2027-01-15"},
+ notices:[
+  {icon:"📌",text:"Welcome to the Assignment Portal.",isNew:true},
+  {icon:"📝",text:"Make your assignment cover page here and download the PDF."},
+  {icon:"🎫",text:"For Admit Card and Exam Form help, WhatsApp the admin."}
+ ],
+ downloads:[
+  {name:"Syllabus",url:""},
+  {name:"Exam Routine",url:""},
+  {name:"Assignment Guidelines",url:""}
+ ],
+ gallery:[], /* ছবিৰ লিংক বা ফাইলৰ নাম, যেনে "photo1.jpg" */
+ faq:[
+  {q:"How do I submit my assignment cover page?",a:"Log in with your name and mobile number, fill in all 7 details, check the Preview and tap Final Submit."},
+  {q:"Which mobile number should I use?",a:"Always use the same mobile number. Your earlier submissions are shown against that number."},
+  {q:"Login is not working. What should I do?",a:"Check your internet connection and try again. If it still fails, contact the admin on WhatsApp."},
+  {q:"Where can I get help with Admit Card or Exam Form?",a:"Tap Admit Card Download or Examination Form Fill-up in Our Services to message the admin."}
+ ],
+ social:{facebook:"",youtube:"",instagram:""}
+};
+const wa=t=>"https://wa.me/"+CFG.phone+"?text="+encodeURIComponent(t);
+const E=id=>document.getElementById(id);
+E("x-notice").innerHTML=CFG.notices.map(n=>'<div class="xn"><b>'+n.icon+'</b><div>'+n.text+(n.isNew?'<span class="xnew">NEW</span>':'')+'</div></div>').join("");
+E("x-svc").innerHTML=[["🎫","Admit Card Download"],["📝","Examination Form Fill-up"],["🖨️","Printing, Xerox"],["📚","All types of Books"],["📓","Note Book, Etc"]].map(s=>'<a href="'+wa("Hello, I need: "+s[1])+'" target="_blank" rel="noopener"><span>'+s[0]+'</span>'+s[1]+'</a>').join("");
+E("x-dl").innerHTML=CFG.downloads.map(d=>'<div class="xdl"><span>📄 '+d.name+'</span>'+(d.url?'<a href="'+d.url+'" download target="_blank" rel="noopener">Download</a>':'<i>Coming soon</i>')+'</div>').join("");
+const g=E("x-gal"),lb=E("x-lb");
+for(let i=0;i<6;i++){const d=document.createElement("div"),u=CFG.gallery[i];
+ if(u){const im=document.createElement("img");im.src=u;im.loading="lazy";im.alt="Gallery photo "+(i+1);d.append(im);d.onclick=()=>{lb.firstChild.src=u;lb.classList.add("on")}}else d.textContent="Photo "+(i+1);
+ g.append(d)}
+lb.onclick=()=>lb.classList.remove("on");
+E("x-faq").innerHTML=CFG.faq.map(f=>'<details><summary>'+f.q+'</summary><p>'+f.a+'</p></details>').join("");
+E("x-addr").innerHTML="📍 "+CFG.address+"<br>🕒 "+CFG.timing+"<br>📞 +"+CFG.phone.replace(/^91/,"91 ");
+const mq=encodeURIComponent(CFG.place);
+E("x-map").src="https://maps.google.com/maps?q="+mq+"&output=embed";
+E("x-dir").href="https://www.google.com/maps/search/?api=1&query="+mq;
+E("x-soc").innerHTML=[["facebook","Facebook"],["youtube","YouTube"],["instagram","Instagram"]].map(s=>CFG.social[s[0]]?'<a href="'+CFG.social[s[0]]+'" target="_blank" rel="noopener">'+s[1]+'</a>':'<span>'+s[1]+'</span>').join("");
+E("x-ft").innerHTML="© "+CFG.year+" Katahguri College · Assignment Portal<br>Made for our students 💚";
+/* countdown */
+E("x-cl").textContent=CFG.deadline.label+": "+new Date(CFG.deadline.date+"T23:59:59").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+const tick=()=>{let s=Math.floor((new Date(CFG.deadline.date+"T23:59:59")-new Date())/1000);
+ if(s<=0){E("x-cd").innerHTML='<div style="grid-column:1/-1"><b style="font-size:18px">Closed</b></div>';return}
+ const v=[[Math.floor(s/86400),"Days"],[Math.floor(s%86400/3600),"Hours"],[Math.floor(s%3600/60),"Min"],[s%60,"Sec"]];
+ E("x-cd").innerHTML=v.map(x=>"<div><b>"+String(x[0]).padStart(2,"0")+"</b><small>"+x[1]+"</small></div>").join("")};
+tick();setInterval(tick,1000);
+/* scroll animation */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".xs").forEach(x=>io.observe(x));
+</script>
+</body></html>
