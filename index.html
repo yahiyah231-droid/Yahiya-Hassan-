@@ -164,6 +164,17 @@ body{background:radial-gradient(circle at 10% 0%,#e5f2e9 0,#f7f8f3 42%,#edf2ed 1
 .to{color:#f4d58a}.right h1{color:var(--deep)}
 #home .hero{background:linear-gradient(125deg,#073b2b,#0b6846 58%,#a47a32);border:1px solid #d7c18b}
 #f{border:1px solid #e0e9e1}#f>button,.btn{background:linear-gradient(135deg,#0b6846,#073b2b)}
+/* Compact student tools: keep assignment fields as the primary content */
+.feature-strip{margin:16px 0 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.feature-strip .upgrade-panel{padding:9px 11px;margin:0;border-radius:12px;box-shadow:none;min-width:0}
+.feature-strip .upgrade-panel h3{font-size:13px;margin:0 0 6px}
+.feature-strip .upgrade-panel .small-note{font-size:10px;line-height:1.35}
+.feature-strip .upgrade-actions{gap:5px;margin-top:6px!important}
+.feature-strip .upgrade-actions button{font-size:11px;padding:7px 8px;min-width:0}
+.feature-strip .template-grid{gap:5px;margin:6px 0}
+.feature-strip .template-option{padding:6px;font-size:10px;border-radius:9px}
+.feature-strip .template-swatch{height:38px;font-size:10px;margin-bottom:4px}
+@media(max-width:520px){.feature-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.feature-strip .upgrade-panel{padding:8px}.feature-strip .template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .upgrade-panel{background:linear-gradient(145deg,#fff,#f3f8f3);border:1px solid #dce8dd;border-radius:18px;padding:15px;margin:14px 0;box-shadow:0 5px 18px #153d2510;text-align:left}
 .upgrade-panel h3{margin:0 0 10px;color:#0a4a32;font-size:17px}
 .upgrade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -179,7 +190,7 @@ body{background:radial-gradient(circle at 10% 0%,#e5f2e9 0,#f7f8f3 42%,#edf2ed 1
 .upgrade-actions{display:flex;gap:8px;flex-wrap:wrap}.upgrade-actions button{flex:1;min-width:120px;margin:0}
 .small-note{font-size:12px;color:#65786b;line-height:1.5}.notice-item{padding:9px 10px;border-radius:10px;background:#fff;border:1px solid #e5ece5;margin:7px 0;font-size:13px}
 .notice-item b{color:#0b6846}.badge-new{font-size:10px;background:#fff0cf;color:#76500c;border-radius:20px;padding:3px 7px;margin-left:5px}
-#adminPanel[hidden],#profilePanel[hidden]{display:none!important}
+#profilePanel[hidden]{display:none!important}
 body.dark{background:#101a14}body.dark .upgrade-panel,body.dark .upgrade-stat,body.dark .template-option,body.dark .notice-item{background:#16251c;color:#e8f3ec;border-color:#35523f}
 body.dark .upgrade-panel h3,body.dark .upgrade-stat b,body.dark .notice-item b{color:#9be3b3}body.dark .small-note{color:#a8b9ad}
 @media(max-width:380px){.template-grid{grid-template-columns:1fr}.upgrade-grid{grid-template-columns:1fr 1fr}}
@@ -235,27 +246,16 @@ body.dark .upgrade-panel h3,body.dark .upgrade-stat b,body.dark .notice-item b{c
 <div class="ht"><h3 id="hello"></h3><p>Fill in your assignment cover page details</p></div>
 <div class="pg"><div class="pgt"><div id="pf"></div></div><span id="pt">0 / 7 completed</span></div>
 </div>
+<form id="f"></form>
+<div class="feature-strip" aria-label="Student tools">
 <div class="upgrade-panel" id="profilePanel">
   <h3>👤 Student Profile</h3>
   <div id="profileSummary" class="small-note">Your profile and assignment activity will appear here.</div>
-  <div class="upgrade-actions" style="margin-top:10px"><button type="button" id="profileToggle">View Profile & History</button><button type="button" id="adminToggle">📊 Admin Dashboard</button></div>
+  <div class="upgrade-actions" style="margin-top:10px"><button type="button" id="profileToggle">View Profile & History</button></div>
 </div>
 <div class="upgrade-panel" id="profileDetails" hidden><h3>Student Activity</h3><div id="profileStats" class="upgrade-grid"></div><p class="small-note">Your submission history is synced from the existing portal backend when online.</p></div>
-<div class="upgrade-panel" id="adminPanel" hidden>
-  <h3>📊 Admin Dashboard · Portal Overview</h3><div id="adminStats" class="upgrade-grid"></div>
-  <p class="small-note">This dashboard summarizes records returned by the existing login endpoint for the current mobile number. A secure all-student admin dashboard requires an Admin API and authentication update in Google Apps Script; this page does not expose student records to an unauthorised browser.</p>
-  <button type="button" id="adminClose">Close Dashboard</button>
+
 </div>
-<div class="upgrade-panel" id="templatePanel">
-  <h3>🎨 Choose Cover Page Design</h3><div class="small-note">Select a layout before opening Preview. Your choice is saved on this device.</div>
-  <div class="template-grid" id="templateChoices">
-    <button type="button" class="template-option active" data-template="classic"><span class="template-swatch sw-classic">ASSIGNMENT</span>Classic Green</button>
-    <button type="button" class="template-option" data-template="gold"><span class="template-swatch sw-gold">ASSIGNMENT</span>Royal Gold</button>
-    <button type="button" class="template-option" data-template="minimal"><span class="template-swatch sw-minimal">ASSIGNMENT</span>Minimal</button>
-  </div>
-</div>
-<div class="upgrade-panel" id="notificationPanel"><h3>🔔 Smart Notifications <span id="noticeCount" class="badge-new">0 new</span></h3><div id="studentNotices"></div></div>
-<form id="f"></form>
 <h3 id="count"></h3><div id="hist"></div>
 <button id="out" type="button">Logout</button>
 </div>
@@ -305,17 +305,14 @@ const cacheKey=()=>"portal-cache:"+me.mobile, queueKey=()=>"portal-queue:"+me.mo
 const saveCache=()=>{try{localStorage.setItem(cacheKey(),JSON.stringify({me,items,at:Date.now()}))}catch(x){}};
 const getQueue=()=>{try{return JSON.parse(localStorage.getItem(queueKey())||"[]")}catch(x){return []}};
 const setQueue=q=>{try{localStorage.setItem(queueKey(),JSON.stringify(q))}catch(x){alert("Device storage is full. Please connect to the internet and submit again.")}};
-let selectedTemplate=localStorage.getItem("cover-template")||"classic";
-function selectTemplate(t){selectedTemplate=t;try{localStorage.setItem("cover-template",t)}catch(x){};document.querySelectorAll(".template-option").forEach(b=>b.classList.toggle("active",b.dataset.template===t))}
+const selectedTemplate="classic";
 function renderProfile(){
  const q=getQueue();
  $("profileSummary").innerHTML='<b>'+escapeHtml(me.name)+'</b><br>Mobile: '+escapeHtml(me.mobile)+'<br>Saved offline submissions: '+q.length;
  const n=items.length;
  $("profileStats").innerHTML='<div class="upgrade-stat"><b>'+n+'</b><small>Synced submissions</small></div><div class="upgrade-stat"><b>'+q.length+'</b><small>Waiting to sync</small></div><div class="upgrade-stat"><b>'+new Date().toLocaleDateString()+'</b><small>Last visit</small></div><div class="upgrade-stat"><b>'+(navigator.onLine?'Online':'Offline')+'</b><small>Connection status</small></div>';
- $("adminStats").innerHTML='<div class="upgrade-stat"><b>'+n+'</b><small>Records available</small></div><div class="upgrade-stat"><b>'+q.length+'</b><small>Offline queue</small></div><div class="upgrade-stat"><b>'+(navigator.onLine?'Connected':'Offline')+'</b><small>Backend status</small></div><div class="upgrade-stat"><b>'+escapeHtml(me.mobile)+'</b><small>Current account</small></div>';
 }
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderNotices(){const ns=(window.CFG&&CFG.notices)||[];$("studentNotices").innerHTML=ns.map(n=>'<div class="notice-item">'+escapeHtml(n.icon||'📢')+' '+escapeHtml(n.text)+(n.isNew?'<span class="badge-new">NEW</span>':'')+'</div>').join("")||'<div class="small-note">No new notifications.</div>';$("noticeCount").textContent=ns.filter(n=>n.isNew).length+' new'}
 async function syncQueue(){if(!me||!navigator.onLine)return;let q=getQueue();if(!q.length)return;let left=[];for(const item of q){try{const r=await api({a:"submit",v:item.v,pdf:item.pdf});items=r.items||items}catch(e){left.push(item)}}setQueue(left);saveCache();history();renderProfile();}
 function renderCover(){
  const c=$("c"),x=c.getContext("2d");c.width=1240;c.height=1754;
@@ -356,7 +353,7 @@ new MutationObserver(()=>$("msg").classList.toggle("busy",$("msg").textContent.e
 $("login").onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;$("msg").textContent="Please wait...";
   me={name:$("ln").value.trim(),mobile:$("lm").value};
   try{if(navigator.onLine){items=(await api({a:"login"})).items||[];saveCache()}else{const cached=JSON.parse(localStorage.getItem(cacheKey())||"null");if(!cached)throw Error("No offline profile");items=cached.items||[]}
-    try{localStorage.setItem("last-profile",JSON.stringify(me))}catch(x){};inputs[0].value=me.name;restore();upd();$("hello").textContent="Hello, "+me.name+" \uD83D\uDC4B";history();renderProfile();renderNotices();selectTemplate(selectedTemplate);show("home");
+    try{localStorage.setItem("last-profile",JSON.stringify(me))}catch(x){};inputs[0].value=me.name;restore();upd();$("hello").textContent="Hello, "+me.name+" \uD83D\uDC4B";history();renderProfile();show("home");
     if(!navigator.onLine)$("msg").textContent="Offline mode: your saved profile is available. New submissions will sync when online."}
   catch(x){$("msg").textContent=navigator.onLine?"Login failed. Please check your internet and try again.":"No saved offline profile found. Please log in once while connected to the internet."}
   b.disabled=false};
@@ -371,10 +368,7 @@ $("send").onclick=async()=>{const b=$("send");b.disabled=$("edit").disabled=true
   catch(x){$("msg").textContent="Submission failed. Please check your internet and try again.";scrollTo(0,0)}
   b.disabled=$("edit").disabled=false};
 $("back").onclick=()=>{renderProfile();show("home")};
-$("templateChoices").addEventListener("click",e=>{const b=e.target.closest("[data-template]");if(b)selectTemplate(b.dataset.template)});
 $("profileToggle").onclick=()=>{$("profileDetails").hidden=!$("profileDetails").hidden;renderProfile()};
-$("adminToggle").onclick=()=>{$("adminPanel").hidden=!$("adminPanel").hidden;renderProfile()};
-$("adminClose").onclick=()=>$("adminPanel").hidden=true;
 $("out").onclick=()=>location.reload();
 </script><script>
 /* ===== এইখিনিত নিজৰ তথ্য সলনি কৰক (Edit your details here) ===== */
