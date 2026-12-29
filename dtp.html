@@ -6,11 +6,23 @@ nav button,nav select{padding:9px 12px;border:0;border-radius:8px;background:#ff
 @media(min-width:800px){#ed{padding:20mm}}
 @page{size:A4;margin:20mm}
 @media print{nav{display:none}body{background:#fff}#ed{margin:0;padding:0;box-shadow:none;min-height:0;max-width:none}}
-</style></head><body>
+#pn{position:fixed;left:0;right:0;bottom:0;max-height:55vh;overflow:auto;background:#fff;box-shadow:0 -6px 24px #0003;border-radius:14px 14px 0 0;z-index:5}
+#pn[hidden]{display:none}
+#al{display:grid;grid-template-columns:repeat(4,1fr)}#al button{border:0;background:#fff;padding:14px}#al button[aria-pressed=true]{background:#d4d4d4}
+.r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;border-top:6px solid #f2f2f2}
+.r select,.r input,.r button{padding:8px;font-size:15px}
+body{padding-bottom:55vh}
+@media print{#pn{display:none}body{padding:0}}
+</style><style id="pg"></style></head><body>
 <nav><button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="underline"><u>U</u></button>
-<button data-c="justifyLeft">Left</button><button data-c="justifyCenter">Center</button><button data-c="justifyRight">Right</button><button data-c="justifyFull">Justify</button>
-<select id="sz" aria-label="Font size"><option value="">Size</option><option value="3">Normal</option><option value="5">Large</option><option value="6">Heading</option></select>
-<button id="pdf">Save PDF</button><button id="new">New</button></nav>
+<button data-c="undo">↶</button><button data-c="redo">↷</button><button id="fm">Format</button><button id="pdf">Save PDF</button><button id="new">New</button></nav>
+<div id="pn" hidden><div id="al"></div>
+<div class="r"><label for="sz">Text size</label><select id="sz"></select></div>
+<div class="r"><label for="paper">Paper size</label><select id="paper"><option>A4</option><option>A5</option><option>Letter</option><option>Legal</option></select></div>
+<div class="r"><label for="st">Styles</label><select id="st"><option value="">Choose</option><option value="p">Normal</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option></select></div>
+<div class="r"><label for="lh">Line spacing</label><select id="lh"><option>1</option><option>1.15</option><option>1.5</option><option selected>1.6</option><option>2</option></select></div>
+<div class="r"><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><button data-c="outdent">⇤ Indent</button><button data-c="indent">Indent ⇥</button></div>
+<div class="r"><input id="q" placeholder="Find" aria-label="Find"><button id="fd">Find next</button></div></div>
 <div id="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Document">ইয়াত টাইপ কৰক…</div>
 <script>
 const ed=document.getElementById("ed"),K="dtpDoc";
@@ -20,7 +32,24 @@ ed.oninput=save;
 ed.onpaste=e=>{e.preventDefault();document.execCommand("insertText",false,e.clipboardData.getData("text/plain"))};
 document.querySelectorAll("[data-c]").forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{document.execCommand(b.dataset.c);save()}});
 let range;document.addEventListener("selectionchange",()=>{const s=getSelection();if(s.rangeCount&&ed.contains(s.anchorNode))range=s.getRangeAt(0)});
-document.getElementById("sz").onchange=e=>{ed.focus();if(range){const s=getSelection();s.removeAllRanges();s.addRange(range)}document.execCommand("fontSize",false,e.target.value);e.target.value="";save()};
 document.getElementById("pdf").onclick=()=>document.fonts.ready.then(()=>print());
 document.getElementById("new").onclick=()=>{if(confirm("Clear this document?")){ed.innerHTML="";save()}};
+
+const $=i=>document.getElementById(i),keep=()=>{ed.focus();if(range){const g=getSelection();g.removeAllRanges();g.addRange(range)}};
+[["Left",[0,6,0,6]],["Center",[3,6,3,6]],["Right",[6,12,6,12]],["Full",[0,0,0,0]]].forEach(([n,x],k)=>{
+ const b=document.createElement("button");b.setAttribute("aria-label",n);
+ b.innerHTML='<svg width="24" height="22" stroke="#333" stroke-width="2">'+[0,1,2,3,4].map(i=>{const short=i%2&&k<3,a=short?[0,3,6][k]:0;return '<path d="M'+a+' '+(3+i*4)+'h'+(short?18:24)+'"/>'}).join("")+'</svg>';
+ b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{keep();document.execCommand("justify"+n);[...$("al").children].forEach(c=>c.setAttribute("aria-pressed",c===b));save()};$("al").append(b)});
+[8,9,10,11,12,14,16,18,20,22,24,28,32,36,48,72].forEach(n=>$("sz").add(new Option(n+" pt",n)));$("sz").value=14;
+let pt=0;const fix=()=>ed.querySelectorAll('font[size="7"]').forEach(f=>{f.removeAttribute("size");f.style.fontSize=pt+"pt"});
+ed.oninput=()=>{if(pt)fix();save()};
+$("sz").onchange=e=>{pt=+e.target.value;keep();document.execCommand("styleWithCSS",false,false);document.execCommand("fontSize",false,"7");fix();save()};
+$("st").onchange=e=>{keep();document.execCommand("formatBlock",false,e.target.value);e.target.value="";save()};
+const P={A4:[210,297],A5:[148,210],Letter:[216,279],Legal:[216,356]};
+const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},got=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+function layout(){const [w,h]=P[$("paper").value];ed.style.maxWidth=w+"mm";ed.style.minHeight=h+"mm";ed.style.lineHeight=$("lh").value;
+ $("pg").textContent="@page{size:"+w+"mm "+h+"mm;margin:20mm}@media print{#ed{max-width:none!important;min-height:0!important}}";put("paper",$("paper").value);put("lh",$("lh").value)}
+$("paper").value=got("paper","A4");$("lh").value=got("lh","1.6");$("paper").onchange=$("lh").onchange=layout;layout();
+$("fm").onclick=()=>$("pn").hidden=!$("pn").hidden;
+$("fd").onclick=()=>{if($("q").value&&!window.find($("q").value,false,false,true))alert("Not found")};
 </script></body></html>
