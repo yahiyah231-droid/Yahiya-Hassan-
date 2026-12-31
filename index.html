@@ -354,4 +354,20 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll(".xs").forEach(x=>io.observe(x));
 </script>
 <a href="dtp.html" style="position:fixed;left:12px;bottom:12px;z-index:9;background:#0b4d25;color:#fff;padding:12px 18px;border-radius:30px;text-decoration:none;font:600 14px Arial,sans-serif;box-shadow:0 4px 14px #0004">DTP Typing</a>
+<!-- NEW YEAR START -->
+<canvas id="ny" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998"></canvas>
+<div id="nyt" style="position:fixed;left:50%;top:18%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;background:#0b4d25ee;color:#ffd75e;border:2px solid #c9a227;border-radius:18px;padding:14px 22px;font:700 22px Georgia,serif;pointer-events:none;z-index:9999">🎉 Happy New Year 2027 🎉<br><span style="font-size:16px;color:#fff">শুভ নৱবৰ্ষ</span></div>
+<script>
+(()=>{const c=document.getElementById("ny"),t=document.getElementById("nyt"),end=()=>{c.remove();t.remove()};
+if(new Date()>new Date(2027,0,15,23,59))return end();
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){c.remove();return setTimeout(()=>t.remove(),5000)}
+const x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;let p=[],n=0;
+const start=performance.now();
+(function run(now){const age=(now||start)-start;x.clearRect(0,0,c.width,c.height);
+if(n++%28===0&&age<6000){const a=Math.random()*c.width,b=Math.random()*c.height*.6,h=Math.random()*360;
+for(let i=0;i<50;i++){const r=Math.random()*6.28,s=Math.random()*4+1;p.push({x:a,y:b,u:Math.cos(r)*s,v:Math.sin(r)*s,l:70,h})}}
+p=p.filter(q=>q.l-->0);p.forEach(q=>{q.x+=q.u;q.y+=q.v;q.v+=.05;x.globalAlpha=q.l/70;x.fillStyle=`hsl(${q.h},100%,55%)`;x.fillRect(q.x,q.y,4,4)});
+age<8000?requestAnimationFrame(run):end()})()})();
+</script>
+<!-- NEW YEAR END -->
 </body></html>
